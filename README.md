@@ -70,21 +70,28 @@ layers, not yet replacements for mature native adaptivity.
 ## Mathematical idea
 
 A backend supplies a Euclidean realization of its test-space residual
-geometry:
+geometry. With test-space Riesz map $R_Y$, variational operator $B$,
+right-hand side $F$, and incumbent trial space $V$, define
 
-```text
-target             g = R_Y^(-1/2) F
-incumbent image    Z = R_Y^(-1/2) B(V)
-candidate image    C_q = R_Y^(-1/2) B(Candidate_q)
-```
+$$
+g=R_Y^{-1/2}F, \qquad
+Z=R_Y^{-1/2}B(V), \qquad
+C_q=R_Y^{-1/2}B(\mathcal C_q),
+$$
+
+where $\mathcal C_q$ is the trial-function block proposed by candidate $q$.
 
 For every h-, p-, or structured candidate, `srrefine` computes
 
-```text
-Q_q       = (I - P_Z) C_q
-D_q       = Q_q* Q_q
-gain_q    = ||P_range(Q_q) residual||^2
-```
+$$
+Q_q=(I-P_Z)C_q, \qquad
+D_q=Q_q^*Q_q, \qquad
+\operatorname{gain}_q=
+\left\|P_{\operatorname{range}(Q_q)}r\right\|_2^2,
+$$
+
+where $P_Z$ is the orthogonal projector onto the incumbent image and
+$r=(I-P_Z)g$ is its unresolved residual.
 
 Numerical null directions are removed. The retained singular values of `Q_q`
 give quotient--Riesz stability diagnostics. Candidate blocks with positive
@@ -151,8 +158,8 @@ See [`docs/integration.md`](docs/integration.md) for the adapter contract.
 
 The reference core passes seven unit/mechanism tests locally and inside a CUDA
 container. A 3D Dirichlet Poisson test has also run on an NVIDIA T4 at
-`96^3 = 884,736` unknowns. The GPU and CPU implementations select identical
-refinement paths on the matched `32^3` test. These are software and mechanism
+$96^3=884{,}736$ unknowns. The GPU and CPU implementations select identical
+refinement paths on the matched $32^3$ test. These are software and mechanism
 checks, not yet a mature Firedrake/MFEM benchmark or a GPU speed claim. See the
 full [`validation record`](docs/validation.md).
 
