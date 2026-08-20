@@ -1,0 +1,7 @@
+FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+
+WORKDIR /opt/srrefine
+COPY . .
+RUN pip install --no-cache-dir '.[test,examples]'
+CMD ["python", "examples/poisson_3d.py", "--n", "32", "--device", "cuda", "--json"]
+

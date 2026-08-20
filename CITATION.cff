@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use srrefine, cite the software and the two accompanying papers."
+title: "srrefine: Certified Schur--Riesz refinement for variational approximation"
+type: software
+authors:
+  - family-names: Dixon
+    given-names: Matthew
+version: 0.1.0
+date-released: 2026-08-20
+license: BSD-3-Clause
+repository-code: "https://github.com/mfrdixon/srrefine"
+preferred-citation:
+  type: article
+  title: "Schur--Riesz Refinement for Variational Approximation"
+  authors:
+    - family-names: Dixon
+      given-names: Matthew
+  year: 2026
+  notes: "arXiv identifier forthcoming"
+references:
+  - type: article
+    title: "Successive Schur--Riesz Analysis for Approximation: Quotient Stability, Exact Enrichment, and Numerical Realizations"
+    authors:
+      - family-names: Dixon
+        given-names: Matthew
+    year: 2026
+    notes: "arXiv identifier forthcoming"
+
