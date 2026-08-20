@@ -7,8 +7,8 @@ and candidate images ``R_Y^{-1/2} B C`` (or an equivalent whitening).
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -223,4 +223,3 @@ class SchurRieszRefiner:
                 remaining.remove(audit.candidate)
 
         return RefinementResult("budget", q, residual, tuple(chosen), tuple(reports))
-

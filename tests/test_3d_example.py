@@ -1,3 +1,4 @@
+# ruff: noqa: I001
 import importlib.util
 from pathlib import Path
 
@@ -18,4 +19,3 @@ def test_3d_operator_is_symmetric_positive_on_columns():
     gram = columns.T @ action
     assert np.allclose(gram, gram.T, atol=1e-10)
     assert np.linalg.eigvalsh(gram)[0] > 0
-

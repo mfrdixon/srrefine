@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Three-dimensional structured Poisson mechanism test.
 
 The example builds h-like local tents, polynomial modes, and operator-aligned
@@ -80,7 +79,7 @@ def numpy_action(columns: np.ndarray, n: int) -> np.ndarray:
 
 def torch_action(columns: np.ndarray, n: int, device: str) -> np.ndarray:
     import torch
-    import torch.nn.functional as functional
+    from torch.nn import functional
 
     tensor = torch.as_tensor(columns.T.reshape(-1, 1, n, n, n), dtype=torch.float64, device=device)
     kernel = torch.zeros((1, 1, 3, 3, 3), dtype=torch.float64, device=device)
@@ -157,4 +156,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

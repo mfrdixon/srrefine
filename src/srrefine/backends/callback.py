@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Callable, Iterable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -34,4 +34,3 @@ class CallbackVariationalProblem:
             for name, kind, columns in self.candidate_columns()
         ]
         return controller.refine(self.target(), incumbent_image, candidates)
-
