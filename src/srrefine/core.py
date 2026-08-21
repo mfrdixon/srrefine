@@ -1,6 +1,6 @@
 """Backend-independent Schur--Riesz refinement controller.
 
-The controller operates in a Euclidean realization of the test-space residual
+The controller operates in a Euclidean representation of the test-space residual
 geometry. A PDE backend is responsible for supplying ``target = R_Y^{-1/2}F``
 and candidate images ``R_Y^{-1/2} B C`` (or an equivalent whitening).
 """

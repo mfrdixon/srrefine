@@ -69,7 +69,7 @@ layers, not yet replacements for mature native adaptivity.
 
 ## Mathematical idea
 
-A backend supplies a Euclidean realization of its test-space residual
+A backend supplies a Euclidean representation of its test-space residual
 geometry. With test-space Riesz map $R_Y$, variational operator $B$,
 right-hand side $F$, and incumbent trial space $V$, define
 
@@ -107,7 +107,14 @@ python -m venv .venv
 pip install -e '.[test]'
 pytest
 python examples/poisson_3d.py --n 12
+python examples/example0_helmholtz_3d.py --quick
 ```
+
+`example0_helmholtz_3d.py` is the locked noncoercive mechanism test from the
+paper.  It uses disjoint training, marking, and audit loads together with two
+independent adjoint Petrov sketches: one selects between matched spaces and the
+other fits reduced coefficients.  Run without `--quick` to reproduce the
+three-seed, four-dimension study on the $20^3$ grid.
 
 ```python
 import numpy as np
@@ -169,7 +176,7 @@ The general quotient--innovation stability theory and the variational
 refinement method are developed separately:
 
 1. Matthew Dixon, *Successive Schur--Riesz Analysis for Approximation:
-   Quotient Stability, Exact Enrichment, and Numerical Realizations*, 2026.
+   Quotient Stability, Exact Enrichment, and Numerical Approximation*, 2026.
    **arXiv identifier forthcoming.**
 2. Matthew Dixon, *Schur--Riesz Refinement for Variational Approximation*,
    2026. **arXiv identifier forthcoming.**

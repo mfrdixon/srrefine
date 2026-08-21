@@ -19,10 +19,9 @@ preferred-citation:
   notes: "arXiv identifier forthcoming"
 references:
   - type: article
-    title: "Successive Schur--Riesz Analysis for Approximation: Quotient Stability, Exact Enrichment, and Numerical Realizations"
+    title: "Successive Schur--Riesz Analysis for Approximation: Quotient Stability, Exact Enrichment, and Numerical Approximation"
     authors:
       - family-names: Dixon
         given-names: Matthew
     year: 2026
     notes: "arXiv identifier forthcoming"
-
